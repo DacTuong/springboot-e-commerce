@@ -35,8 +35,12 @@ public class AttributeValueImpl implements AttributeValueService {
         }
 
         // 2 kiểm tra xem có idAttribute trong danh sách không
-        Attribute attributeId = attributeRepository.findById(request.getIdAttribute())
-                .orElseThrow(() -> new RuntimeException("Không có thuộc tính này"));
+
+        if (!attributeRepository.existsAttributeById(request.getIdAttribute())) {
+            throw new RuntimeException("Không có thuộc tính này");
+        }
+        // Lấy tham chiếu
+        Attribute attributeId = attributeRepository.getReferenceById(request.getIdAttribute());
 
         // 3. Tạo danh sách entity
 
@@ -59,6 +63,6 @@ public class AttributeValueImpl implements AttributeValueService {
         }
 
         // 5. Lưu tất cả entity
-        attributeValueRepository.saveAll(entities);
+        // attributeValueRepository.saveAll(entities);
     }
 }

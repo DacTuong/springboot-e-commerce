@@ -29,6 +29,14 @@ public interface AttributeRepository extends JpaRepository<Attribute, Long> {
             )
             FROM Attribute a
             WHERE a.attributeGroup.idGroup = :groupId
+            ORDER BY a.idAttribute ASC
             """)
     List<AttributeResponse> findByAttributeGroup_IdGroup(@Param("groupId") Long idGroup);
+
+    @Query("""
+                SELECT COUNT(a) > 0
+                FROM Attribute a
+                WHERE a.idAttribute = :id
+            """)
+    boolean existsAttributeById(@Param("idAttribute") Long id);
 }

@@ -29,6 +29,7 @@ public class AttributeValueController {
         // In dữ liệu React gửi lên
         // System.out.println("========== CONTROLLER ĐƯỢC GỌI ==========");
         // System.out.println("Attribute ID: " + request.getIdAttribute());
+        // System.out.println("Mã dữ liệu: " + request.getStorageCode());
         // System.out.println("Value Attributes: " + request.getValueAttributes());
 
         try {
