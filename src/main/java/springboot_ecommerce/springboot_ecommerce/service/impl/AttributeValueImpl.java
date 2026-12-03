@@ -2,67 +2,66 @@ package springboot_ecommerce.springboot_ecommerce.service.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
 import springboot_ecommerce.springboot_ecommerce.dto.request.AttributeValueRequest;
+import springboot_ecommerce.springboot_ecommerce.dto.response.AttributeValueResponse;
 import springboot_ecommerce.springboot_ecommerce.entity.Attribute;
 import springboot_ecommerce.springboot_ecommerce.entity.AttributeValue;
 import springboot_ecommerce.springboot_ecommerce.repository.AttributeRepository;
 import springboot_ecommerce.springboot_ecommerce.repository.AttributeValueRepository;
 import springboot_ecommerce.springboot_ecommerce.service.AttributeValueService;
+import springboot_ecommerce.springboot_ecommerce.service.strategy.AttributeValueStrategy;
 
 @Service
 @Transactional
 public class AttributeValueImpl implements AttributeValueService {
     private final AttributeRepository attributeRepository;
-    private final AttributeValueRepository attributeValueRepository;
 
-    public AttributeValueImpl(AttributeRepository attributeRepository,
-            AttributeValueRepository attributeValueRepository) {
+    private final Map<String, AttributeValueStrategy> strategies;
+
+    public AttributeValueImpl(
+            AttributeRepository attributeRepository,
+            List<AttributeValueStrategy> strategyList) {
+
         this.attributeRepository = attributeRepository;
-        this.attributeValueRepository = attributeValueRepository;
+
+        this.strategies = strategyList.stream()
+                .collect(Collectors.toMap(
+                        AttributeValueStrategy::getStorageCode,
+                        strategy -> strategy));
     }
 
-    public void saveAttributeValue(AttributeValueRequest request) {
-        // 1 kiểm tra dữ liệu
-        if (request == null || request.getIdAttribute() == null) {
-            throw new IllegalArgumentException("Attribute id không được để trống");
-        }
-        if (request.getValueAttributes() == null || request.getValueAttributes().isEmpty()) {
-            throw new IllegalArgumentException("danh sách lựa chọn đang để trống");
-        }
+    @Transactional
+    public void saveAttributeValues(AttributeValueRequest request) {
 
-        // 2 kiểm tra xem có idAttribute trong danh sách không
+        Attribute attribute = attributeRepository.findById(
+                request.getIdAttribute()).orElseThrow(() -> new RuntimeException("Không tồn tại thuộc tính này"));
 
-        if (!attributeRepository.existsAttributeById(request.getIdAttribute())) {
-            throw new RuntimeException("Không có thuộc tính này");
-        }
-        // Lấy tham chiếu
-        Attribute attributeId = attributeRepository.getReferenceById(request.getIdAttribute());
+        AttributeValueStrategy strategy = strategies.get(request.getStorageCode());
 
-        // 3. Tạo danh sách entity
-
-        List<AttributeValue> entities = new ArrayList<>();
-        for (String value : request.getValueAttributes()) {
-            if (value == null || value.isBlank()) {
-                continue;
-            }
-            AttributeValue attributeValue = new AttributeValue();
-
-            attributeValue.setAttribute(attributeId);
-            attributeValue.setValueAttributes(value.trim());
-            entities.add(attributeValue);
+        if (strategy == null) {
+            throw new RuntimeException("Nguồn dữ liệu không hợp lệ");
         }
 
-        // 4. Kiểm tra danh sách sau khi lọc
-        if (entities.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Không có lựa chọn hợp lệ để thêm");
+        strategy.saveAll(attribute, request);
+    }
+
+    public List<AttributeValueResponse> getValuesByAttribute(Long idAttribute) {
+        Attribute attribute = attributeRepository.findById(idAttribute)
+                .orElseThrow(() -> new RuntimeException("Không tồn tại thuộc tính này"));
+        String storageCode = attribute.getAttributeStorage().getStorageCode();
+
+        AttributeValueStrategy strategy = strategies.get(storageCode);
+
+        if (strategy == null) {
+            throw new RuntimeException("Nguồn dữ liệu không hợp lệ");
         }
 
-        // 5. Lưu tất cả entity
-        // attributeValueRepository.saveAll(entities);
+        return strategy.getValuesByAttribute(idAttribute);
     }
 }

@@ -2,6 +2,7 @@ package springboot_ecommerce.springboot_ecommerce.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -10,26 +11,26 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "operation_system")
-public class OperationSystem {
+@Table(name = "attribute_option_groups")
+public class AttributeOptionGroups {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_operation ")
-    private Long idOperation;
+    @Column(name = "id_option_group")
+    private Long idOptionGroup;
 
     @ManyToOne
     @JoinColumn(name = "id_attribute", nullable = false)
     private Attribute attribute;
 
-    @Column(name = "name_operation", nullable = false)
-    private String nameOperation;
+    @Column(name = "option_group_name", nullable = false)
+    private String optionGroupName;
 
-    public Long getidOperation() {
-        return idOperation;
+    public Long getIdOptionGroup() {
+        return idOptionGroup;
     }
 
-    public void setidOperation(Long idOperation) {
-        this.idOperation = idOperation;
+    public void setIdOptionGroup(Long idOptionGroup) {
+        this.idOptionGroup = idOptionGroup;
     }
 
     public Attribute getAttribute() {
@@ -40,11 +41,12 @@ public class OperationSystem {
         this.attribute = attribute;
     }
 
-    public String getNameOperation() {
-        return nameOperation;
+    public String getOptionGroupName() {
+        return optionGroupName;
     }
 
-    public void setNameOperation(String nameOperation) {
-        this.nameOperation = nameOperation;
+    public void setOptionGroupName(String optionGroupName) {
+        this.optionGroupName = optionGroupName;
     }
+
 }
