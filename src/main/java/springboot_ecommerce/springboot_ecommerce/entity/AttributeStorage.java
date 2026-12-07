@@ -21,6 +21,9 @@ public class AttributeStorage {
     @Column(name = "storage_name", nullable = false)
     private String storageName;
 
+    @Column(name = "is_active")
+    private Boolean isActive;
+
     public Long getIdStorage() {
         return idStorage;
     }
@@ -43,5 +46,13 @@ public class AttributeStorage {
 
     public void setStorageName(String storageName) {
         this.storageName = storageName;
+    }
+
+    public Boolean getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Boolean isActive) {
+        this.isActive = isActive;
     }
 }

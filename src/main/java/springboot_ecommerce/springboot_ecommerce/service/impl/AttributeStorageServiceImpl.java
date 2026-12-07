@@ -67,7 +67,7 @@ public class AttributeStorageServiceImpl implements AttributeStorageService {
 
     @Override
     public List<AttributeStorageResponse> getAttributeStorage() {
-        List<AttributeStorage> attributeStorages = attributeStorageRepository.findAll();
+        List<AttributeStorage> attributeStorages = attributeStorageRepository.findByIsActiveTrue();
         List<AttributeStorageResponse> responses = new ArrayList<>();
 
         for (AttributeStorage item : attributeStorages) {

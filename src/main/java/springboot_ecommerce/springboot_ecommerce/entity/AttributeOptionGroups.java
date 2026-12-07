@@ -25,6 +25,9 @@ public class AttributeOptionGroups {
     @Column(name = "option_group_name", nullable = false)
     private String optionGroupName;
 
+    @Column(name = "is_active", nullable = false)
+    private Long isActive;
+
     public Long getIdOptionGroup() {
         return idOptionGroup;
     }
@@ -47,6 +50,14 @@ public class AttributeOptionGroups {
 
     public void setOptionGroupName(String optionGroupName) {
         this.optionGroupName = optionGroupName;
+    }
+
+    public Long getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Long isActive) {
+        this.isActive = isActive;
     }
 
 }
