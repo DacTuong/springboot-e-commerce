@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import springboot_ecommerce.springboot_ecommerce.dto.request.AttributeValueRequest;
 import springboot_ecommerce.springboot_ecommerce.dto.response.AttributeValueResponse;
 import springboot_ecommerce.springboot_ecommerce.entity.Attribute;
-import springboot_ecommerce.springboot_ecommerce.entity.AttributeOptionGroups;
 import springboot_ecommerce.springboot_ecommerce.entity.AttributeValue;
 import springboot_ecommerce.springboot_ecommerce.repository.AttributeValueRepository;
 
@@ -34,6 +33,7 @@ public class NormalValueStrategy implements AttributeValueStrategy {
             AttributeValue attributeValue = new AttributeValue();
             attributeValue.setAttribute(attribute);
             attributeValue.setValueAttributes(value);
+            attributeValue.setIsActive((long) 1);
             values.add(attributeValue);
         }
         attributeValueRepository.saveAll(values);

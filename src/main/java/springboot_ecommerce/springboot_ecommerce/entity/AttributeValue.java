@@ -24,6 +24,9 @@ public class AttributeValue {
     @Column(name = "value_attribute", nullable = false)
     private String valueAttribute;
 
+    @Column(name = "is_active", nullable = false)
+    private Long isActive;
+
     public Long getIdAttributeValue() {
         return idAttributeValue;
     }
@@ -46,6 +49,14 @@ public class AttributeValue {
 
     public void setValueAttributes(String valueAttribute) {
         this.valueAttribute = valueAttribute;
+    }
+
+    public Long getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Long isActive) {
+        this.isActive = isActive;
     }
 
 }

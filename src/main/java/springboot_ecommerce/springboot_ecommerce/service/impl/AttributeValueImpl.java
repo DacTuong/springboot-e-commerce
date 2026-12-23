@@ -42,7 +42,15 @@ public class AttributeValueImpl implements AttributeValueService {
         Attribute attribute = attributeRepository.findById(
                 request.getIdAttribute()).orElseThrow(() -> new RuntimeException("Không tồn tại thuộc tính này"));
 
-        AttributeValueStrategy strategy = strategies.get(request.getStorageCode());
+        // AttributeValueStrategy strategy = strategies.get(request.getStorageCode());
+
+        if (attribute.getAttributeStorage() == null) {
+            throw new RuntimeException(
+                    "Thuộc tính chưa được cấu hình Storage");
+        }
+        String storageCode = attribute.getAttributeStorage().getStorageCode();
+
+        AttributeValueStrategy strategy = strategies.get(storageCode);
 
         if (strategy == null) {
             throw new RuntimeException("Nguồn dữ liệu không hợp lệ");

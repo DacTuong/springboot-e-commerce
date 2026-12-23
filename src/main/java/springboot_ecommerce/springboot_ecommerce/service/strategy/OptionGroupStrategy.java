@@ -3,14 +3,13 @@ package springboot_ecommerce.springboot_ecommerce.service.strategy;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.catalina.connector.Request;
 import org.springframework.stereotype.Service;
 
 import springboot_ecommerce.springboot_ecommerce.dto.request.AttributeValueRequest;
 import springboot_ecommerce.springboot_ecommerce.dto.response.AttributeValueResponse;
 import springboot_ecommerce.springboot_ecommerce.entity.Attribute;
 import springboot_ecommerce.springboot_ecommerce.entity.AttributeOptionGroups;
-import springboot_ecommerce.springboot_ecommerce.entity.AttributeValue;
+
 import springboot_ecommerce.springboot_ecommerce.repository.AttributeOptionGroupsRepository;
 
 @Service
@@ -36,6 +35,7 @@ public class OptionGroupStrategy implements AttributeValueStrategy {
             AttributeOptionGroups attributeOptionGroup = new AttributeOptionGroups();
             attributeOptionGroup.setAttribute(attribute);
             attributeOptionGroup.setOptionGroupName(value);
+            attributeOptionGroup.setIsActive((long) 1);
             values.add(attributeOptionGroup);
         }
         attributeOptionGroupsRepository.saveAll(values);
